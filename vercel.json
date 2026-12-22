@@ -1,9 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
+  "outputDirectory": "public",
+  "redirects": [
+    { "source": "/portfolio.html", "destination": "/", "permanent": false },
+    { "source": "/portfolio-standalone.html", "destination": "/", "permanent": false },
+    { "source": "/assets/resume.pdf", "destination": "/Satish-Wagle.pdf", "permanent": false }
+  ],
+  "headers": [
     {
-      "source": "/",
-      "destination": "/portfolio.html"
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
     }
   ]
 }

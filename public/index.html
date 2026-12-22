@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satish Wagle | UNT graduate seeking applied AI and software engineering roles</title>
+<meta name="description" content="Explore Satish Wagle’s five interactive engineering projects, from retrieval and agent safety to private storage and model evaluation.">
+<meta property="og:title" content="Satish Wagle | Applied AI and software engineering">
+<meta property="og:description" content="Five systems. Watch the request, trigger a failure and inspect the evidence.">
+<meta property="og:image" content="https://www.satishwagle.me/social.png">
+<meta property="og:type" content="website"><meta name="theme-color" content="#030715">
+<style>
+html{background:#030715}
+.arrival{position:fixed;inset:0;z-index:55;background:#030715;color:white}
+.arrival:not([hidden]):not(.opening)~*{visibility:hidden}
+html:has(.arrival.running:not([hidden]):not(.opening)){overflow:hidden}
+@media(prefers-reduced-motion:reduce){.arrival{display:none}.arrival:not([hidden]):not(.opening)~*{visibility:visible}}
+body:has(:target) .arrival:not(.running){display:none}
+body:has(:target) .arrival:not(.running)~*{visibility:visible}
+</style>
+<noscript><style>.arrival{display:none}.arrival:not([hidden]):not(.opening)~*{visibility:visible}</style></noscript>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="room.css"><link rel="stylesheet" href="orbit.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"#satish","name":"Satish Wagle","email":"satish.wagle.cs@gmail.com","alumniOf":{"@type":"CollegeOrUniversity","name":"University of North Texas"},"sameAs":["https://github.com/Sat-ish77","https://www.linkedin.com/in/satish-wagle/"]},{"@type":"WebSite","name":"Satish Wagle","url":"https://www.satishwagle.me/","author":{"@id":"#satish"}}]}</script>
+</head><body>
+<div class="arrival">
+ <div class="universe" aria-hidden="true"><canvas id="stars"></canvas></div>
+ <div class="launchTop"><b><img src="mark.svg" alt="" width="27"> Satish Wagle</b><button id="skipArrival">Skip intro ↗</button></div>
+ <div class="bootDial" aria-hidden="true"><img src="mark.svg" alt=""><i></i><i></i><i></i><i></i></div>
+ <div class="bootReadout" aria-hidden="true"><div><span id="phase">Initializing visual system</span><b><span id="percent">0</span><em>%</em></b></div><div class="track"><i></i></div></div>
+</div>
+<a class="skip" href="#work">Skip to work</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="#home"><img alt="" src="mark.svg" width="34" height="34">Satish Wagle</a>
+<span class="availability">Open to full-time AI and software roles</span>
+<nav aria-label="Portfolio"><a href="#work">Work</a><a href="#stack">Stack</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="actions"><button id="orbit" aria-label="Guide me with Orbit" aria-controls="tour" aria-expanded="false"><i class="sun"></i><span>Guide me</span></button><button class="ask" aria-label="Ask My Portfolio" aria-expanded="false" aria-controls="guide"><span aria-hidden="true">✳</span> Ask<span class="long"> my portfolio</span></button>
+<a class="btn small" href="Satish-Wagle.pdf" target="_blank" rel="noopener">Resume ↗</a></div>
+</div><aside id="tour" aria-label="Orbit tour" hidden></aside></header>
+<aside id="guide" hidden aria-label="Ask My Portfolio"></aside>
+<main id="home">
+<p class="summary wrap">UNT Computer Science graduate seeking full-time applied AI and software engineering roles starting February 8, 2027.</p>
+<section class="hero wrap">
+<div class="intro"><div class="eyebrow"><i></i> UNT Computer Science Graduate · Applied AI Engineering</div>
+<h1>I build AI systems<br>that survive contact<br>with the <em>real world.</em></h1>
+<p>I build RAG pipelines, agents and evaluation tools, from FastAPI services to full-stack AI products people can trust.</p>
+<div class="cta"><a class="btn primary" href="#work">Explore myself <span>↓</span></a><button class="btn" id="lead"><i class="sun"></i>Guide me</button></div>
+<div class="social"><a href="Satish-Wagle.pdf" download>Résumé ↓</a><a href="https://github.com/Sat-ish77">GitHub ↗</a><a href="https://linkedin.com/in/satish-wagle">LinkedIn ↗</a><a href="mailto:satish.wagle.cs@gmail.com">Email ↗</a></div>
+</div>
+<div class="atlas" aria-label="Interactive project constellation">
+<canvas id="knot" width="940" height="940" aria-hidden="true"></canvas>
+<div class="portrait"><img src="portrait.webp" alt="Satish Wagle in a burgundy jacket" fetchpriority="high"></div><div class="pins"></div><div class="legend"><span>01 / 05</span> &nbsp; Explore a project</div>
+<div id="tip" role="status"></div></div>
+</section>
+<div class="wrap facts"><span>UNT CS · Dec 2026</span><span>GPA 3.67</span><span>RAG and agents</span><span>FastAPI and pgvector</span><span>GCP and Azure</span><span>Evaluation and guardrails</span></div>
+<section id="work" class="wrap band"><div class="heading"><div><div class="eyebrow">01 / Work</div><h2>Featured systems</h2></div>
+<div class="modes" role="group" aria-label="Reading mode"><button aria-pressed="true">Deep Dive</button><button aria-pressed="false">Recruiter Mode</button></div></div>
+<div class="finder"><label for="find">⌕</label><input type="search" id="find" placeholder="Find a system by problem or skill" aria-label="Find a project"><div id="samples"></div></div>
+<div id="matches" role="status"></div>
+<div id="doors"></div>
+<h3 class="archiveTitle">From the lab</h3><div id="lab"></div></section>
+<section id="stack" class="wrap band"><div class="eyebrow">02 / Stack</div><h2>Skills with evidence</h2>
+<div class="stackBody"><div id="skills"></div><aside id="evidence" aria-live="polite"></aside></div></section>
+<section id="about" class="wrap band"><div class="bio"><div class="eyebrow">03 / About</div><h2>Building AI beyond tutorials.</h2>
+<p>I’m Satish. I like working close to the people who use my software. I want to know what happens when a lease is missing, a connection drops, or a draft is one click away from being sent.</p>
+<p>That’s what draws me to applied AI and forward-deployed engineering. I like turning a messy workflow into a service, then testing where it needs a human decision.</p>
+<div class="degree"><b>University of North Texas</b><br>B.S. Computer Science · December 10, 2026 · GPA 3.67</div>
+<div class="degree"><b>Dallas College</b><br>Associate of Science · Phi Theta Kappa</div></div>
+<img src="satish.jpg" loading="lazy" alt="Satish Wagle at his capstone event" width="400" height="470"></section>
+<section id="contact" class="wrap band"><div class="eyebrow">04 / Contact</div>
+<h2>Let’s build a system<br>people can trust.</h2>
+<p>Open to full-time applied AI and software engineering roles starting February 8, 2027.</p>
+<div class="cta"><a class="btn primary" href="mailto:satish.wagle.cs@gmail.com">satish.wagle.cs@gmail.com ↗</a>
+<button class="btn" id="copy" aria-live="polite">Copy email</button></div>
+<div class="social"><a href="https://github.com/Sat-ish77">GitHub ↗</a><a href="https://linkedin.com/in/satish-wagle">LinkedIn ↗</a><a href="Satish-Wagle.pdf" download>Download resume ↓</a></div></section>
+</main>
+<footer class="wrap"><b>Satish Wagle</b> Applied AI &amp; software engineering
+<a href="mailto:satish.wagle.cs@gmail.com">Email</a><a href="https://github.com/Sat-ish77">GitHub</a><a href="https://linkedin.com/in/satish-wagle">LinkedIn</a><a href="Satish-Wagle.pdf" download>Resume</a><span>Updated Dec 21, 2026</span></footer>
+<dialog id="room" aria-labelledby="roomName"></dialog>
+<script type="module" src="map.js"></script></body></html>

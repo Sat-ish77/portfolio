@@ -14,10 +14,19 @@ const mark=(i)=>`<svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColo
 '<rect x="10" y="10" width="40" height="40" rx="10"/><rect x="30" y="30" width="40" height="40" rx="10"/>',
 '<path d="M40 9 68 21v21Q66 58 40 71 14 58 12 42V21Z M25 38l11 11 20-21"/>',
 '<circle cx="34" cy="34" r="23"/><path d="m51 51 19 19 M22 40V30m12 16V21m12 19V30"/>'][i]}</svg>`
-$('.pins').innerHTML=systems.map((p,i)=>`<button class="pin" data-room="${i}" style="left:${pinPositions[i][0]}%;top:${pinPositions[i][1]}%;--c:${p.color}" title="${p.signal}"><i></i>${p.name}</button>`).join('')
+$('.pins').innerHTML=systems.map((p,i)=>`<button class="pin" data-room="${i}" style="left:${pinPositions[i][0]}%;top:${pinPositions[i][1]}%;--c:${p.color}"><i></i>${p.name}</button>`).join('')
+const pinHints=['Job search and applications','Answers with sources','Task approval simulation','Safe file transfers','Résumé research']
+const compactHints=matchMedia('(max-width:1200px)')
+function showHint(i){
+ $('#tip').textContent=compactHints.matches?pinHints[i]:systems[i].signal
+}
+compactHints.addEventListener('change',()=>{
+ const active=$('.pin:focus')||$('.pin:hover')
+ if(active&&$('#tip').textContent)showHint(+active.dataset.room)
+})
 $('.pins').querySelectorAll('button').forEach((b,i)=>{
- for(const type of ['mouseenter','focus','touchstart'])b.addEventListener(type,()=>{$('#tip').textContent=systems[i].signal})
- for(const type of ['mouseleave','blur','touchend'])b.addEventListener(type,()=>{$('#tip').textContent=''})
+ for(const type of ['mouseenter','focus'])b.addEventListener(type,()=>showHint(i))
+ for(const type of ['mouseleave','blur'])b.addEventListener(type,()=>{$('#tip').textContent=''})
 })
 $('#doors').innerHTML=systems.map((p,i)=>`<article id="p${i}" style="--c:${p.color}">
 <div class="preview"><canvas width="600" height="370" aria-hidden="true"></canvas>${mark(i)}<span>SYS / ${num(i)}</span></div>
@@ -92,7 +101,7 @@ function personalize(){
  $('#work h2').textContent=view.audience==='plain'?'Featured projects':view.audience==='hiring'?'Selected work':'Featured systems'
  $('.facts').querySelectorAll('span').forEach((el,i)=>{if(i>1)el.textContent=profile.facts[i-2]})
  systems.forEach((p,i)=>{
-  $('.pins').children[i].title=p.signal
+  $('.pins').children[i].setAttribute('aria-description',p.signal)
   $('#p'+i+' p').textContent=p.problem
   $('#p'+i+' strong').textContent=p.signal
  })

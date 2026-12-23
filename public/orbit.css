@@ -119,3 +119,22 @@ body>#knot{position:fixed;left:0;top:0;width:800px;height:800px;pointer-events:n
  .hero .atlas{margin-top:6px}
 }
 @media(prefers-reduced-motion:reduce){.arrival{display:none}}
+/* Keep the project visible alongside Orbit on short landscape screens. */
+@media(max-height:500px) and (min-width:500px){
+ .top:has(#tour:not([hidden]) .words) .bar{display:flex;gap:12px;height:auto;padding:0}
+ .top:has(#tour:not([hidden]) .words) .brand{display:none}
+ .top:has(#tour:not([hidden]) .words) nav{flex:1;gap:8px;justify-content:space-between;font-size:14px}
+ .top:has(#tour:not([hidden]) .words) .actions{gap:4px}
+ .top:has(#tour:not([hidden]) .words) .actions .btn{padding:0 7px;font-size:14px}
+ #tour:has(.words){padding:6px 3%;max-height:calc(100dvh - 162px)}
+ #tour .words{font-size:15px;line-height:1.32;margin:3px auto 6px;max-width:90ch}
+ #tour .tourTitle{font-size:14px}
+ #tour .tourKeys{gap:6px}
+ #tour .tourKeys button{min-height:36px;padding:4px 7px;font-size:14px}
+ .point .preview{display:none}
+ #doors article.point{display:block;padding-block:12px}
+ .point .doorAction{margin-top:12px;flex-direction:row;justify-content:space-between}
+}
+@media(max-height:500px) and (min-width:500px) and (max-width:620px){
+ .top:has(#tour:not([hidden]) .words) .actions .ask{display:none}
+}

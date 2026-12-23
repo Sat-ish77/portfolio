@@ -164,3 +164,7 @@ html.minimal,.minimal body,.minimal .top,.minimal #room,.minimal #room::backdrop
 }
 @media(max-width:365px){.enterBar{flex-direction:row}.enterBar .btn{width:auto}#skipSettings{max-width:112px}}
 @media(max-width:760px){.minimal .preview{aspect-ratio:auto;min-height:98px}.minimal .preview svg{width:52px}}
+@media(min-width:901px) and (max-width:1200px){
+ .atlas .pin:nth-child(2){left:auto!important;right:0;transform:translateY(-50%)}
+ .atlas .pin:nth-child(5){top:18%!important}
+}

@@ -12,8 +12,7 @@ function read(){
   if(data&&supported('audience',data.audience)&&supported('theme',data.theme)&&typeof data.reduce==='boolean')return data
  }catch{}
 }
-const saved=read()
-export let view=saved||defaults
+export let view=read()||defaults
 export const calm=new EventTarget()
 function explainDisplay(){
  const theme=fields.theme.value
@@ -67,11 +66,17 @@ function choose(first){
  })
 }
 export async function welcome(){
- syncDisplay()
- const first=!saved&&!location.hash
- if(first)await choose(true)
+ // A saved preference preselects the controls on every new visit.
+ // Same-page navigation and returning from another app leave the reader alone.
+ await choose(true)
  root.classList.remove('pending')
- if(!first||calm.matches)document.querySelector('.arrival').hidden=true
+ if(location.hash||calm.matches)document.querySelector('.arrival').hidden=true
+ window.addEventListener('pageshow',async event=>{
+  if(!event.persisted||dialog.open)return
+  view=read()||view
+  await choose(true)
+  document.dispatchEvent(new Event('personalized'))
+ })
  button.onclick=async()=>{
   document.querySelector('#guide').hidden=true
   document.querySelector('.ask').setAttribute('aria-expanded','false')

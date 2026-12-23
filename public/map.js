@@ -148,3 +148,5 @@ document.querySelectorAll('.modes button').forEach((b,i)=>b.onclick=()=>{
  document.querySelectorAll('.modes button').forEach(t=>t.setAttribute('aria-pressed',t===b))
  $(i?'#home':'#work').scrollIntoView()
 })
+// The requested section was hidden when the browser first processed the URL.
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()

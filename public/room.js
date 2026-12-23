@@ -3,7 +3,15 @@ import {stories} from './stories.js'
 import {diagram} from './scenes.js'
 const room=document.querySelector('#room'),$=s=>room.querySelector(s)
 let id,p,story,step,mode,origin,branch
-const calm=matchMedia('(prefers-reduced-motion: reduce)')
+import {view,calm} from './preferences.js'
+import {profiles} from './audiences.js'
+function motionControls(){
+ if(!room.open)return
+ $('#pause').disabled=calm.matches
+ $('#pause').textContent=calm.matches?'Still':room.classList.contains('paused')?'Resume':'Pause'
+ $('#speed').parentNode.hidden=calm.matches
+}
+calm.addEventListener('change',motionControls)
 room.addEventListener('close',()=>{
  const sky=$('.nightSky')
  if(sky)document.body.prepend(sky)
@@ -30,7 +38,7 @@ export function openRoom(index,card,trigger){
  <div class="rbody">
  <section class="console">
  <div class="rail"><strong id="count"></strong><div class="dots" role="group" aria-label="Jump to step">${story.names.map((name,n)=>`<button data-step="${n}" aria-label="Step ${n+1}, ${name}"><i>${n+1}</i><span>${name}</span></button>`).join('')}</div></div>
- <div id="screen"><div class="screenLabel">Simulation · Demo data only</div>
+ <div id="screen"><div class="screenLabel">${profiles[view.audience].label} · Simulation only</div>
  <div id="narration" role="status" aria-atomic="true"></div><div id="scene"></div><div class="responses"></div></div>
  <div class="transport"><button id="back">Back</button><button id="replay">Replay step</button><button id="pause">Pause</button><button id="next">Next</button></div>
  <div class="tools"><button id="break">Break it</button><button id="proof">Proof</button><label>Motion <select id="speed"><option>Normal</option><option>Slow</option></select></label></div>
@@ -61,7 +69,7 @@ export function openRoom(index,card,trigger){
  $('[data-fail]').onclick=()=>{mode='broken';branch='';paint();$('#break').focus({preventScroll:true})}
  $('#proof').onclick=proof
  $('[data-return]').onclick=()=>{go(step);$('#proof').focus({preventScroll:true})}
- $('#replay').onclick=()=>{room.classList.remove('paused');$('#pause').textContent='Pause';$('#pause').setAttribute('aria-pressed','false');paint()}
+ $('#replay').onclick=()=>{room.classList.remove('paused');motionControls();$('#pause').setAttribute('aria-pressed','false');paint()}
  room.querySelectorAll('[data-step]').forEach((b,n)=>b.onclick=()=>go(n))
  $('.responses').onclick=e=>{
   const choice=e.target.closest('[data-choice]')?.dataset.choice
@@ -75,7 +83,7 @@ export function openRoom(index,card,trigger){
   else{mode='fixed';branch=''}
   paint();$('.responses button')?.focus({preventScroll:true})
  }
- if(calm.matches){$('#pause').disabled=true;$('#pause').textContent='Still';$('#speed').parentNode.hidden=true}
+ motionControls()
  paint()
  $('#exit').focus({preventScroll:true})
 }
@@ -115,7 +123,7 @@ function paint(){
    if(branch==='Edit')text='Keep the work already done. What should replace the submit action?'
   }
  }else if(fixed){
-  title='Back on track';text=repaired[id];buttons=['Continue']
+  title='Back on track';text=p.repaired||repaired[id];buttons=['Continue']
   if(id===2){
    title=branch==='Stop'?'Task stopped':branch==='Approve'?'Simulated approval':'Plan updated'
    text=branch==='Stop'?'The task ended. Nothing was submitted.':branch==='Approve'?'Only the simulation recorded approval. Nothing was sent.':branch+'. The earlier checks stay in place. Nothing was submitted.'

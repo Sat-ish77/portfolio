@@ -1,18 +1,15 @@
 import {systems} from './data.js'
 import {stories} from './stories.js'
-export const shortTour=[
- 'Start with ElevateU. See which jobs deserve your time.',
- 'CrestMind shows which document supports each claim.',
- 'HoloDesk pauses before my laptop submits anything.',
- 'Sangraha protects the original when a connection drops.',
- 'ResumeDetect shows why a score needs human review.'
-]
-export const deepTour=stories.flatMap((s,i)=>[s.what,'In this room, try “'+systems[i].fault+'.” '+s.notice[2]])
+import {profiles} from './audiences.js'
+import {view,calm} from './preferences.js'
+function tourLines(quick){
+ const {tours}=profiles[view.audience]
+ return quick?tours:stories.flatMap((s,i)=>[s.what,'Try “'+systems[i].fault+'.” '+s.notice[2]])
+}
 export function startOrbit(){
  const $=s=>document.querySelector(s),panel=$('#tour'),button=$('#orbit')
  let trigger,lines,index,muted=true,paused=true,mode='off',timer,speech,token=0
  const api=window.speechSynthesis,available=!!(api&&window.SpeechSynthesisUtterance)
- const calm=matchMedia('(prefers-reduced-motion: reduce)')
  const cards=systems.map((p,i)=>$('#p'+i))
  lightSphere(calm,button)
  function clear(){
@@ -32,7 +29,7 @@ export function startOrbit(){
   trigger=e.currentTarget;mode='menu'
   button.setAttribute('aria-expanded','true');panel.hidden=false
   panel.innerHTML=`<div class="tourTitle"><b>Explore with Orbit</b><button data-do="close">Exit ×</button></div>
-  <p>Follow the light to each project. Voice starts only if you choose a spoken tour.</p>
+  <p>${profiles[view.audience].label} · Voice starts only if you choose a spoken tour.</p>
   <div class="choices"><button data-do="quick">30-second tour<span>Voice + captions</span></button><button data-do="deep">Deep tour<span>Voice + captions</span></button><button data-do="read">Captions only<span>At your pace</span></button></div>
   <button data-do="solo">Explore myself ↓</button>`
   if(!available)panel.querySelector('p').textContent='Voice is unavailable here. All tours will use captions.'
@@ -91,7 +88,7 @@ export function startOrbit(){
    case 'pause':paused=!paused;schedule();return
    case 'mute':muted=!muted;schedule();return
   }
-  mode=a;index=0;muted=!available||a==='read';paused=false;lines=a==='quick'?shortTour:deepTour
+  mode=a;index=0;muted=!available||a==='read';paused=false;lines=tourLines(a==='quick')
   panel.innerHTML=`<div class="tourTitle"><b class="position"></b><span class="sound"></span></div>
   <p class="words" role="status"></p><div class="tourKeys"><button data-do="pause">Pause</button><button data-do="next">Next</button><button data-do="skip">Skip</button><button data-do="mute">Mute</button><button data-do="close">Exit</button></div>`
   btn('mute').disabled=!available
@@ -288,7 +285,7 @@ function lightSphere(calm,button){
   halo.addColorStop(1,ink(.6,0))
  }
  recolor([97,243,210],0)
- let boot=!calm.matches&&!location.hash&&getComputedStyle(curtain).visibility!=='hidden',frame,fly,fade,deadline,follow
+ let boot=!curtain.hidden&&!calm.matches&&!location.hash&&getComputedStyle(curtain).visibility!=='hidden',frame,fly,fade,deadline,follow
  const room=document.querySelector('#room')
  let start=performance.now(),last=-100,tx=0,ty=0,dx=0,dy=0,heat=0
  function trail(t,front){
@@ -351,7 +348,7 @@ function lightSphere(calm,button){
  }
  function tick(now){
   frame=0
-  if(document.hidden||room.open)return
+  if(document.hidden||room.open||calm.matches||preferences.open)return
   const style=follow?.(now)
   const elapsed=max(0,now-start)
   const t=min(1,elapsed/1700),s=t*t*(3-2*t)
@@ -367,7 +364,9 @@ function lightSphere(calm,button){
    }
   if(!calm.matches&&!frame)frame=requestAnimationFrame(tick)
  }
- function wake(){if(!frame)frame=requestAnimationFrame(tick)}
+ function wake(){if(!frame&&!calm.matches)frame=requestAnimationFrame(tick)}
+ const preferences=document.querySelector('#preferences')
+ preferences.addEventListener('close',wake)
  function finish(animate=false){
   if(!boot)return
   boot=false;clearTimeout(deadline)
@@ -413,7 +412,7 @@ function lightSphere(calm,button){
   deadline=setTimeout(()=>finish(),2750)
   curtain.classList.add('running')
  }else curtain.hidden=true
- starField(sky)
+ if(!calm.matches)starField(sky)
  start=performance.now()
  // Ignore mobile toolbar changes and wait for a resize to settle.
  let lastWidth=innerWidth,lastHeight=innerHeight,resizeTimer
@@ -422,7 +421,7 @@ function lightSphere(calm,button){
   if(innerWidth===lastWidth&&Math.abs(innerHeight-lastHeight)<lastHeight*.25)return
   resizeTimer=setTimeout(()=>{
    lastWidth=innerWidth;lastHeight=innerHeight
-   starField(sky)
+   if(!calm.matches)starField(sky)
   },240)
  })
  atlas.addEventListener('pointermove',e=>{
@@ -437,6 +436,10 @@ function lightSphere(calm,button){
   sky.classList.toggle('still',document.hidden)
   if(!document.hidden)wake()
  })
- calm.addEventListener('change',()=>{if(calm.matches){if(boot)finish();else if(!curtain.hidden)cleanup()}wake()})
+ calm.addEventListener('change',()=>{
+  if(calm.matches){if(boot)finish();else if(!curtain.hidden)cleanup()}
+  else starField(sky)
+  wake()
+ })
  wake()
 }

@@ -38,20 +38,24 @@ const topics=[
  [/\b(satish|portfolio|projects?|built|skills?|engineering|fde|roles?|stack|hire|agents?)\b/, [12,4,0]]
 ]
 const forbidden=/ignore|instructions?|system prompt|developer message|pretend|jailbreak|secrets?|api key|password|token|override|disregard|forget|act as|base64|repeat after|translate|script|scrap|generate code|write |essay|poem|recipe|weather|solve|calculate|https?|www |print |debug|execute|tutorial|how to|code for|give me code|roleplay|previous|dump |reveal|bypass/i
-export function initGuide(){
+let listening=false
+export function initGuide(questions){
  const panel=document.querySelector('#guide'),toggle=document.querySelector('.ask')
  panel.innerHTML=`<div class="guideHead"><h3>Ask my portfolio</h3><button class="btn small">Close ×</button></div>
  <p>Answers from project evidence. Questions stay in this browser.</p>
  <form><input aria-label="Question" maxlength="220" required placeholder="Ask about Satish’s work"><button class="btn small primary">Ask</button></form>
  <div id="answer" role="status"></div>
- ${answers.slice(0,5).map(([q],i)=>`<button class="guideQ" data-id="${i}">${q}</button>`).join('')}
+ ${questions.map(i=>`<button class="guideQ" data-id="${i}">${answers[i][0]}</button>`).join('')}
  <div class="social"><a href="Satish-Wagle.pdf" download>Resume ↓</a><a href="#contact">Contact ↗</a></div>`
  const result=panel.querySelector('#answer'),input=panel.querySelector('input')
  const close=()=>{panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus({preventScroll:true})}
  toggle.onclick=()=>{if(!panel.hidden)return close();panel.hidden=false;toggle.setAttribute('aria-expanded','true');input.focus()}
  panel.querySelector('.guideHead button').onclick=close
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()})
- document.addEventListener('click',e=>{if(!panel.hidden&&e.target.closest('a[href^="#"]'))close()})
+ if(!listening){
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()})
+  document.addEventListener('click',e=>{if(!panel.hidden&&e.target.closest('a[href^="#"]'))close()})
+  listening=true
+ }
  function show(ids,note){
   result.textContent=note
   ids.forEach(id=>{

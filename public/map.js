@@ -2,6 +2,9 @@ import {systems,archive,stack} from './data.js'
 import {openRoom} from './room.js'
 import {startOrbit} from './orbit.js'
 import {initGuide} from './guide.js'
+import {welcome,view} from './preferences.js'
+import {explain} from './audiences.js'
+await welcome()
 const $=s=>document.querySelector(s), num=i=>'0'+(i+1)
 const all=[...systems,...archive]
 const pinPositions=[[65,13],[81,48],[58,82],[9,70],[4,29]]
@@ -80,12 +83,31 @@ function draw(canvas,variant=-1){
  }
  for(let i=0;i<12;i++)line(Array.from({length:341},(_,j)=>point(j*T/340,i*T/12+.7*j*T/340)),.55,1.3)
 }
-initGuide()
+function personalize(){
+ const profile=explain(view.audience)
+ $('#personalize').title=profile.label+' · '+view.theme
+ $('.intro p').textContent=profile.intro
+ $('.bio p:nth-of-type(2)').textContent=profile.about
+ $('.intro h1').innerHTML=view.audience==='plain'?'I build AI tools<br>for everyday<br><em>decisions.</em>':view.audience==='hiring'?'I build, test and<br>explain applied<br><em>AI systems.</em>':'I build AI systems<br>that survive contact<br>with the <em>real world.</em>'
+ $('#work h2').textContent=view.audience==='plain'?'Featured projects':view.audience==='hiring'?'Selected work':'Featured systems'
+ $('.facts').querySelectorAll('span').forEach((el,i)=>{if(i>1)el.textContent=profile.facts[i-2]})
+ systems.forEach((p,i)=>{
+  $('.pins').children[i].title=p.signal
+  $('#p'+i+' p').textContent=p.problem
+  $('#p'+i+' strong').textContent=p.signal
+ })
+ archive.forEach((p,i)=>$('#p'+(5+i)+' p').textContent=p.problem)
+ select($('#skills [aria-pressed=true]'))
+ find()
+ initGuide(profile.questions)
+}
+personalize()
+document.addEventListener('personalized',personalize)
 startOrbit()
 const visible=new IntersectionObserver(entries=>{
  for(const {target,isIntersecting} of entries){
   target.style.animationPlayState=isIntersecting?'running':'paused'
-  if(isIntersecting&&!target.dataset.drawn){
+  if(isIntersecting&&!target.dataset.drawn&&!document.documentElement.classList.contains('minimal')){
    target.dataset.drawn='1'
    draw(target,Number(target.dataset.variant))
   }

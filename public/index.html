@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" class="pending"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Satish Wagle | UNT graduate seeking applied AI and software engineering roles</title>
 <meta name="description" content="Explore Satish Wagle’s five interactive engineering projects, from retrieval and agent safety to private storage and model evaluation.">
@@ -9,6 +9,8 @@
 <meta property="og:type" content="website"><meta name="theme-color" content="#030715">
 <style>
 html{background:#030715}
+.pending body>:not(#preferences){display:none!important}
+.pending{background:#090e16}
 .arrival{position:fixed;inset:0;z-index:55;background:#030715;color:white}
 .arrival:not([hidden]):not(.opening)~*{visibility:hidden}
 html:has(.arrival.running:not([hidden]):not(.opening)){overflow:hidden}
@@ -16,10 +18,48 @@ html:has(.arrival.running:not([hidden]):not(.opening)){overflow:hidden}
 body:has(:target) .arrival:not(.running){display:none}
 body:has(:target) .arrival:not(.running)~*{visibility:visible}
 </style>
-<noscript><style>.arrival{display:none}.arrival:not([hidden]):not(.opening)~*{visibility:visible}</style></noscript>
+<noscript><style>.pending body>:is(.top,main,footer){display:block!important;visibility:visible!important}.arrival,#personalize{display:none!important}</style></noscript>
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="room.css"><link rel="stylesheet" href="orbit.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"#satish","name":"Satish Wagle","email":"satish.wagle.cs@gmail.com","alumniOf":{"@type":"CollegeOrUniversity","name":"University of North Texas"},"sameAs":["https://github.com/Sat-ish77","https://www.linkedin.com/in/satish-wagle/"]},{"@type":"WebSite","name":"Satish Wagle","url":"https://www.satishwagle.me/","author":{"@id":"#satish"}}]}</script>
+<link rel="stylesheet" href="preferences.css">
 </head><body>
+<dialog id="preferences" aria-labelledby="welcome" aria-describedby="welcomeHelp">
+ <form id="profileForm">
+  <div class="welcomeBar"><b><img src="mark.svg" width="30" height="30" alt="">Satish Wagle</b><a href="Satish-Wagle.pdf" target="_blank" rel="noopener">Résumé ↗</a></div>
+  <div class="welcomeCopy">
+   <h2 id="welcome" tabindex="-1" autofocus>How would you like<br>to explore?</h2>
+   <p id="welcomeHelp">Choose how Orbit and X-Ray explain my projects. Change this anytime.</p>
+   <svg class="orbitArt" viewBox="0 0 300 180" aria-hidden="true">
+    <defs>
+     <radialGradient id="moon" cx=".25" cy=".18" r=".8"><stop stop-color="#bcfaee"/><stop offset=".27" stop-color="#5caeaa"/><stop offset=".64" stop-color="#214452"/><stop offset="1" stop-color="#0b1523"/></radialGradient>
+     <pattern id="bands" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M0 0H4" stroke="#061622" stroke-width="1.5"/></pattern>
+    </defs>
+    <g transform="rotate(-24 150 90)" fill="none" stroke="currentColor">
+     <ellipse cx="150" cy="90" rx="148" ry="58" opacity=".18"/><ellipse cx="150" cy="90" rx="123" ry="37" opacity=".4"/><ellipse cx="150" cy="90" rx="101" ry="22" opacity=".7"/>
+     <circle cx="150" cy="90" r="56" fill="url(#moon)" stroke="none"/><circle cx="150" cy="90" r="56" fill="url(#bands)" stroke-opacity=".4"/>
+     <path d="M49 90a101 22 0 0 0 202 0M27 90a123 37 0 0 0 246 0"/>
+     <circle cx="37" cy="75.5" r="5" fill="currentColor"/><circle cx="249" cy="94" r="3" fill="currentColor"/>
+    </g>
+    <path d="M81 20v14M74 27h14M233 138v10M228 143h10M261 103v5M258 105h6" stroke="currentColor"/>
+   </svg>
+  </div>
+  <fieldset class="audiences"><legend>Explanations</legend>
+   <label><input type="radio" name="audience" value="plain" checked><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg><b>Just curious</b><span>Show me what each project does in everyday language.</span></label>
+   <label><input type="radio" name="audience" value="hiring"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 12q10 5 20 0M12 13v3"/></svg><b>I’m hiring</b><span>Focus on Satish’s role, decisions and evidence of his work.</span></label>
+   <label><input type="radio" name="audience" value="technical"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg><b>I’m technical</b><span>Walk me through the architecture, tradeoffs and failure cases.</span></label>
+  </fieldset>
+  <div class="displayOptions">
+   <fieldset class="themes"><legend>Appearance</legend>
+    <label><input type="radio" name="theme" value="immersive" checked><i></i>Immersive</label>
+    <label><input type="radio" name="theme" value="light"><i></i>Light</label>
+    <label><input type="radio" name="theme" value="dark"><i></i>Minimal dark</label>
+   </fieldset>
+   <label class="motionChoice"><input type="checkbox" name="reduce">Reduce motion</label>
+  </div>
+  <p id="displayNote" role="status"></p>
+  <div class="enterBar"><button type="button" id="skipSettings">Skip personalization</button><button class="btn primary" type="submit">Enter portfolio <span>→</span></button></div>
+ </form>
+</dialog>
 <div class="arrival">
  <div class="universe" aria-hidden="true"><canvas id="stars"></canvas></div>
  <div class="launchTop"><b><img src="mark.svg" alt="" width="27"> Satish Wagle</b><button id="skipArrival">Skip intro ↗</button></div>
@@ -30,7 +70,7 @@ body:has(:target) .arrival:not(.running)~*{visibility:visible}
 <header class="top"><div class="wrap bar">
 <a class="brand" href="#home"><img alt="" src="mark.svg" width="34" height="34">Satish Wagle</a>
 <span class="availability">Open to full-time AI and software roles</span>
-<nav aria-label="Portfolio"><a href="#work">Work</a><a href="#stack">Stack</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Portfolio"><a href="#work">Work</a><a href="#stack">Stack</a><a href="#about">About</a><a href="#contact">Contact</a><button id="personalize" aria-haspopup="dialog">Personalize</button></nav>
 <div class="actions"><button id="orbit" aria-label="Guide me with Orbit" aria-controls="tour" aria-expanded="false"><i class="sun"></i><span>Guide me</span></button><button class="ask" aria-label="Ask My Portfolio" aria-expanded="false" aria-controls="guide"><span aria-hidden="true">✳</span> Ask<span class="long"> my portfolio</span></button>
 <a class="btn small" href="Satish-Wagle.pdf" target="_blank" rel="noopener">Resume ↗</a></div>
 </div><aside id="tour" aria-label="Orbit tour" hidden></aside></header>
@@ -51,7 +91,7 @@ body:has(:target) .arrival:not(.running)~*{visibility:visible}
 </section>
 <div class="wrap facts"><span>UNT CS · Dec 2026</span><span>GPA 3.67</span><span>RAG and agents</span><span>FastAPI and pgvector</span><span>GCP and Azure</span><span>Evaluation and guardrails</span></div>
 <section id="work" class="wrap band"><div class="heading"><div><div class="eyebrow">01 / Work</div><h2>Featured systems</h2></div>
-<div class="modes" role="group" aria-label="Reading mode"><button aria-pressed="true">Deep Dive</button><button aria-pressed="false">Recruiter Mode</button></div></div>
+<div class="modes" role="group" aria-label="Page layout"><button aria-pressed="true">Full view</button><button aria-pressed="false">Compact view</button></div></div>
 <div class="finder"><label for="find">⌕</label><input type="search" id="find" placeholder="Find a system by problem or skill" aria-label="Find a project"><div id="samples"></div></div>
 <div id="matches" role="status"></div>
 <div id="doors"></div>

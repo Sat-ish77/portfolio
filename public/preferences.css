@@ -115,7 +115,8 @@ html.minimal,.minimal body,.minimal .top,.minimal #room,.minimal #room::backdrop
 .minimal [data-state=broken] .node:not(:last-child):after{background:none;border-top:2px dashed var(--alert)}
 .minimal :focus-visible{outline-color:var(--accent)}
 .minimal .pin,.minimal .preview{border:1px solid var(--line)}
-.minimal .preview{align-self:stretch;min-height:110px}
+.minimal .preview{align-self:center;min-height:120px}
+.minimal .preview svg{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:clamp(40px,24%,72px);height:auto}
 .minimal .btn:hover,.minimal #skills button:hover,.minimal #room button:enabled:hover{outline:2px solid var(--accent)}
 #preferences[data-preview=light]{color-scheme:light;background:#faf9f5;color:#17242c;--soft:#435460;--c:#006054;--line:#75818a}
 #preferences[data-preview=light] :is(legend,#skipSettings){color:var(--soft)}
@@ -162,4 +163,4 @@ html.minimal,.minimal body,.minimal .top,.minimal #room,.minimal #room::backdrop
  #welcomeHelp{font-size:13px}
 }
 @media(max-width:365px){.enterBar{flex-direction:row}.enterBar .btn{width:auto}#skipSettings{max-width:112px}}
-@media(max-width:760px){.minimal .preview{aspect-ratio:auto;min-height:98px}.minimal .preview svg{height:58%;inset:21% 40%}}
+@media(max-width:760px){.minimal .preview{aspect-ratio:auto;min-height:98px}.minimal .preview svg{width:52px}}
